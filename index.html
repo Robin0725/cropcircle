@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CropCircle — Crop Image into a Circle Online Free. Profile Picture Maker, No Upload.</title>
+<meta name="description" content="Crop any image into a perfect circle online for free — ideal for profile pictures and avatars. Transparent PNG output, runs in your browser, no upload needed.">
+<style>
+:root{--bg:#f5f7fb;--panel:#ffffff;--border:#dee4f0;--text:#1a2235;--muted:#69748e;--accent:#0d9488;--green:#16a34a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;line-height:1.5}
+header{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);z-index:50}
+.hbar{max-width:980px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:18px;display:flex;gap:8px;align-items:center;color:var(--text);text-decoration:none}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--accent);display:inline-block}
+.pill{font-size:12px;color:var(--muted);border:1px solid var(--border);border-radius:99px;padding:4px 10px;background:var(--panel);white-space:nowrap}
+.hero{text-align:center;padding:34px 20px 6px}
+.hero h1{font-size:clamp(26px,4.5vw,38px);margin:0 0 10px;letter-spacing:-.5px}
+.hero p{color:var(--muted);font-size:16px;max-width:640px;margin:0 auto}
+.wrap{max-width:960px;margin:22px auto 40px;padding:0 16px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(20,30,60,.06)}
+.drop{border:2px dashed var(--border);border-radius:14px;padding:46px 16px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s;background:#f8fdfc;color:var(--muted)}
+.drop.over{border-color:var(--accent);background:#e9f7f5}
+.drop b{color:var(--text);font-size:17px;display:block;margin-bottom:4px}
+.editor{display:none;gap:22px;margin-top:18px;flex-wrap:wrap}
+.cvbox{flex:2;min-width:260px}
+#cv{display:block;width:100%;border-radius:12px;border:1px solid var(--border);touch-action:none;cursor:move;background:repeating-conic-gradient(#eceff7 0 25%,#fff 0 50%) 0 0/18px 18px}
+.cvhint{font-size:12.5px;color:var(--muted);margin-top:8px}
+.side{flex:1;min-width:220px}
+.side h3{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:18px 0 8px}
+.side h3:first-child{margin-top:0}
+.seg{display:flex;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.seg button{flex:1;border:0;background:#fff;padding:9px 6px;font-size:13.5px;font-weight:600;color:var(--muted);cursor:pointer;transition:background .15s}
+.seg button:hover{background:#f1f5f4}
+.seg button.on{background:var(--accent);color:#fff}
+.radrow{display:none;align-items:center;gap:10px;margin-top:10px;font-size:13px;color:var(--muted);font-weight:600}
+.radrow input{flex:1;accent-color:var(--accent)}
+#pvWrap{display:flex;align-items:center;gap:14px}
+#pv{width:96px;height:96px;background:repeating-conic-gradient(#eceff7 0 25%,#fff 0 50%) 0 0/12px 12px;border-radius:10px}
+select{padding:8px 10px;border:1px solid var(--border);border-radius:9px;background:#fff;font-size:14px;color:var(--text);font-family:inherit}
+button{font-family:inherit;cursor:pointer}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-size:14px;font-weight:700;width:100%;margin-top:18px;transition:filter .15s}
+.btn:hover{filter:brightness(1.12)}
+.btn2{background:#fff;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:8px 13px;font-size:13px;font-weight:600;width:100%;margin-top:10px;transition:border-color .15s,color .15s}
+.btn2:hover{border-color:var(--accent);color:var(--accent)}
+section.faq{max-width:960px;margin:10px auto 30px;padding:0 16px}
+.faq h2{font-size:22px}
+details{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:13px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;font-size:15px}
+details p{color:var(--muted);margin:10px 0 2px;font-size:14px}
+footer{border-top:1px solid var(--border);background:#fff;padding:28px 20px 80px;margin-top:30px}
+.ft{max-width:960px;margin:0 auto;font-size:13.5px;color:var(--muted)}
+.ft h3{font-size:14px;color:var(--text);margin:0 0 8px}
+.ft .links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:16px}
+.ft a{color:var(--accent);text-decoration:none}
+.ft a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<header><div class="hbar">
+  <a class="logo" href="./"><i></i>CropCircle</a>
+  <span class="pill">100% private &middot; nothing is uploaded</span>
+</div></header>
+
+<div class="hero">
+  <h1>Crop an Image into a Circle — Free Profile Picture Maker</h1>
+  <p>Drag the circle over your photo, preview live, and download a transparent PNG avatar. Everything happens in your browser — no upload.</p>
+</div>
+
+<div class="wrap"><div class="card">
+  <div class="drop" id="drop">
+    <b>Drop a photo here, or click to choose</b>
+    JPG, PNG or WebP
+    <input type="file" id="file" accept="image/*" hidden>
+  </div>
+
+  <div class="editor" id="editor">
+    <div class="cvbox">
+      <canvas id="cv"></canvas>
+      <div class="cvhint">Drag inside the shape to move it &middot; drag the dot (or pinch / scroll) to resize.</div>
+    </div>
+    <div class="side">
+      <h3>Shape</h3>
+      <div class="seg">
+        <button id="mCircle" class="on" type="button">Circle</button>
+        <button id="mRound" type="button">Rounded square</button>
+      </div>
+      <div class="radrow" id="radrow">Corner radius
+        <input type="range" id="rad" min="2" max="50" value="20"></div>
+      <h3>Live preview</h3>
+      <div id="pvWrap"><canvas id="pv" width="192" height="192"></canvas></div>
+      <h3>Output size</h3>
+      <select id="size">
+        <option value="256">256 &times; 256 px</option>
+        <option value="512" selected>512 &times; 512 px</option>
+        <option value="1024">1024 &times; 1024 px</option>
+      </select>
+      <button class="btn" id="dl">Download transparent PNG</button>
+      <button class="btn2" id="change">Choose another image</button>
+    </div>
+  </div>
+</div></div>
+
+<section class="faq">
+  <h2>FAQ</h2>
+  <details><summary>How do I crop a picture into a circle for free?</summary><p>Drop your photo above, drag the circle over the part you want (usually a face), pick an output size and hit download. You get a transparent PNG — no watermark, no signup, free forever.</p></details>
+  <details><summary>Is it safe to make a profile picture online?</summary><p>Yes. CropCircle runs entirely in your browser using the HTML5 canvas. Your photo is never uploaded to any server, so it stays 100% private.</p></details>
+  <details><summary>Will the background outside the circle be transparent?</summary><p>Yes. The area outside the circle (or rounded square) is fully transparent in the downloaded PNG, so it works on any background — Discord, Slack, GitHub, forums, you name it.</p></details>
+  <details><summary>What size should a profile picture be?</summary><p>512 &times; 512 px is a safe default for most platforms. Use 1024 &times; 1024 if the platform supports high-resolution avatars, or 256 &times; 256 for small icons.</p></details>
+  <details><summary>Can I make a rounded-square avatar instead of a circle?</summary><p>Yes — switch to &ldquo;Rounded square&rdquo; mode and adjust the corner radius slider from slightly rounded all the way to a full circle.</p></details>
+  <details><summary>Does it work on a phone with touch?</summary><p>Yes. You can drag the crop area with one finger and pinch with two fingers to resize, on both iPhone and Android.</p></details>
+</section>
+
+<footer><div class="ft">
+  <h3>More free tools</h3>
+  <div class="links">
+    <a href="https://robin0725.github.io/subkit/" target="_blank">SubKit — fix subtitle timing</a>
+    <a href="https://robin0725.github.io/foreverqr/" target="_blank">ForeverQR — permanent QR codes</a>
+    <a href="https://robin0725.github.io/fillsign/" target="_blank">FillSign — fill &amp; sign PDFs</a>
+    <a href="https://robin0725.github.io/shotgloss/" target="_blank">ShotGloss — polish screenshots</a>
+    <a href="https://robin0725.github.io/imageshrink/" target="_blank">ImageShrink — compress images</a>
+    <a href="https://robin0725.github.io/palettegrab/" target="_blank">PaletteGrab — extract colors from images</a>
+    <a href="https://robin0725.github.io/imgtopdf/" target="_blank">ImgToPDF — images to PDF</a>
+    <a href="https://robin0725.github.io/favicongen/" target="_blank">FaviconGen — favicon generator</a>
+    <a href="https://robin0725.github.io/signaturedraw/" target="_blank">SignatureDraw — draw your signature</a>
+    <a href="https://robin0725.github.io/passforge/" target="_blank">PassForge — password generator</a>
+  </div>
+  &copy; 2026 &middot; Runs entirely in your browser. Your files never leave your device.
+</div></footer>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var drop=$('drop'),file=$('file'),editor=$('editor'),cv=$('cv'),ctx=cv.getContext('2d'),
+    pv=$('pv'),pctx=pv.getContext('2d'),radrow=$('radrow'),rad=$('rad');
+var img=null,iw=0,ih=0,s=1;          // s = canvas px per image px
+var cx=0,cy=0,r=0;                   // crop center + half-side, image coords
+var mode='circle';
+var DPR=Math.min(2,window.devicePixelRatio||1);
+
+drop.addEventListener('click',function(){file.click()});
+drop.addEventListener('dragover',function(e){e.preventDefault();drop.classList.add('over')});
+drop.addEventListener('dragleave',function(){drop.classList.remove('over')});
+drop.addEventListener('drop',function(e){e.preventDefault();drop.classList.remove('over');
+  if(e.dataTransfer.files.length)load(e.dataTransfer.files[0])});
+file.addEventListener('change',function(){if(file.files.length)load(file.files[0]);file.value=''});
+$('change').addEventListener('click',function(){file.click()});
+
+function load(f){
+  if(!/^image\//.test(f.type))return;
+  var u=URL.createObjectURL(f);
+  var im=new Image();
+  im.onload=function(){
+    img=im;iw=im.naturalWidth;ih=im.naturalHeight;
+    r=Math.round(Math.min(iw,ih)*0.4);cx=Math.round(iw/2);cy=Math.round(ih/2);
+    editor.style.display='flex';
+    window.PFB&&PFB.action('file_loaded');
+    fit();draw();
+  };
+  im.onerror=function(){URL.revokeObjectURL(u)};
+  im.src=u;
+}
+
+function fit(){
+  if(!img)return;
+  var boxW=cv.parentNode.clientWidth||300;
+  var cwCss=boxW, chCss=cwCss*ih/iw;
+  if(chCss>520){chCss=520;cwCss=chCss*iw/ih;}
+  cv.style.width=cwCss+'px';cv.style.height=chCss+'px';
+  cv.width=Math.round(cwCss*DPR);cv.height=Math.round(chCss*DPR);
+  s=cv.width/iw;
+}
+window.addEventListener('resize',function(){fit();draw()});
+
+function clampCrop(){
+  var maxR=Math.min(iw,ih)/2;
+  r=Math.max(16,Math.min(r,maxR));
+  cx=Math.max(r,Math.min(cx,iw-r));
+  cy=Math.max(r,Math.min(cy,ih-r));
+}
+function holePath(c,x,y,half,scale){
+  c.beginPath();
+  if(mode==='circle'){c.arc(x,y,half,0,Math.PI*2);}
+  else{
+    var side=half*2,cr=(parseInt(rad.value,10)/100)*side;
+    roundRect(c,x-half,y-half,side,side,cr);
+  }
+}
+function roundRect(c,x,y,w,h,radius){
+  radius=Math.min(radius,w/2,h/2);
+  c.moveTo(x+radius,y);
+  c.arcTo(x+w,y,x+w,y+h,radius);
+  c.arcTo(x+w,y+h,x,y+h,radius);
+  c.arcTo(x,y+h,x,y,radius);
+  c.arcTo(x,y,x+w,y,radius);
+  c.closePath();
+}
+function handlePos(){
+  if(mode==='circle'){var d=r*0.7071;return [ (cx+d)*s,(cy+d)*s ];}
+  return [ (cx+r)*s,(cy+r)*s ];
+}
+function draw(){
+  if(!img)return;
+  clampCrop();
+  ctx.clearRect(0,0,cv.width,cv.height);
+  ctx.drawImage(img,0,0,cv.width,cv.height);
+  ctx.save();
+  ctx.fillStyle='rgba(13,22,38,.55)';
+  ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.globalCompositeOperation='destination-out';
+  holePath(ctx,cx*s,cy*s,r*s);
+  ctx.fill();
+  ctx.restore();
+  // re-draw the image inside the hole at full brightness
+  ctx.save();
+  holePath(ctx,cx*s,cy*s,r*s);
+  ctx.clip();
+  ctx.drawImage(img,0,0,cv.width,cv.height);
+  ctx.restore();
+  // outline + handle
+  ctx.save();
+  holePath(ctx,cx*s,cy*s,r*s);
+  ctx.lineWidth=2*DPR;ctx.strokeStyle='#fff';ctx.stroke();
+  var hp=handlePos();
+  ctx.beginPath();ctx.arc(hp[0],hp[1],8*DPR,0,Math.PI*2);
+  ctx.fillStyle='#0d9488';ctx.fill();
+  ctx.lineWidth=2.5*DPR;ctx.strokeStyle='#fff';ctx.stroke();
+  ctx.restore();
+  drawPreview();
+}
+function drawPreview(){
+  pctx.clearRect(0,0,192,192);
+  pctx.save();
+  pctx.beginPath();
+  if(mode==='circle')pctx.arc(96,96,96,0,Math.PI*2);
+  else roundRect(pctx,0,0,192,192,(parseInt(rad.value,10)/100)*192);
+  pctx.clip();
+  pctx.drawImage(img,cx-r,cy-r,r*2,r*2,0,0,192,192);
+  pctx.restore();
+}
+
+/* adjust event, throttled */
+var lastAdj=0;
+function logAdjust(){
+  var n=Date.now();
+  if(n-lastAdj>1500){lastAdj=n;window.PFB&&PFB.action('adjust');}
+}
+
+/* pointer interaction: move / resize handle / pinch */
+var ptrs={},gesture=null,startDist=0,startR=0,offX=0,offY=0,moved=false;
+function evPos(e){
+  var b=cv.getBoundingClientRect();
+  return [ (e.clientX-b.left)*(cv.width/b.width), (e.clientY-b.top)*(cv.height/b.height) ];
+}
+cv.addEventListener('pointerdown',function(e){
+  if(!img)return;
+  e.preventDefault();cv.setPointerCapture(e.pointerId);
+  var p=evPos(e);ptrs[e.pointerId]=p;moved=false;
+  var ids=Object.keys(ptrs);
+  if(ids.length===2){
+    gesture='pinch';
+    var a=ptrs[ids[0]],b2=ptrs[ids[1]];
+    startDist=Math.hypot(a[0]-b2[0],a[1]-b2[1])||1;startR=r;
+    return;
+  }
+  var hp=handlePos();
+  if(Math.hypot(p[0]-hp[0],p[1]-hp[1])<16*DPR){gesture='resize';return;}
+  var px=p[0]/s,py=p[1]/s;
+  gesture='move';offX=px-cx;offY=py-cy;
+  if(Math.abs(px-cx)>r||Math.abs(py-cy)>r){cx=px;cy=py;offX=0;offY=0;draw();moved=true;}
+});
+cv.addEventListener('pointermove',function(e){
+  if(!gesture||!(e.pointerId in ptrs))return;
+  e.preventDefault();
+  var p=evPos(e);ptrs[e.pointerId]=p;
+  if(gesture==='pinch'){
+    var ids=Object.keys(ptrs);
+    if(ids.length>=2){
+      var a=ptrs[ids[0]],b2=ptrs[ids[1]];
+      r=startR*(Math.hypot(a[0]-b2[0],a[1]-b2[1])/startDist);
+      moved=true;draw();
+    }
+    return;
+  }
+  if(gesture==='resize'){
+    var dx=p[0]/s-cx,dy=p[1]/s-cy;
+    r=mode==='circle'?Math.hypot(dx,dy):Math.max(Math.abs(dx),Math.abs(dy));
+    moved=true;draw();return;
+  }
+  cx=p[0]/s-offX;cy=p[1]/s-offY;moved=true;draw();
+});
+function endPtr(e){
+  delete ptrs[e.pointerId];
+  if(Object.keys(ptrs).length===0){if(moved)logAdjust();gesture=null;}
+}
+cv.addEventListener('pointerup',endPtr);
+cv.addEventListener('pointercancel',endPtr);
+cv.addEventListener('wheel',function(e){
+  if(!img)return;
+  e.preventDefault();
+  r*=e.deltaY<0?1.06:0.94;
+  draw();logAdjust();
+},{passive:false});
+
+/* mode + radius */
+$('mCircle').addEventListener('click',function(){setMode('circle')});
+$('mRound').addEventListener('click',function(){setMode('rounded')});
+function setMode(m){
+  mode=m;
+  $('mCircle').classList.toggle('on',m==='circle');
+  $('mRound').classList.toggle('on',m==='rounded');
+  radrow.style.display=m==='rounded'?'flex':'none';
+  if(img){draw();logAdjust();}
+}
+rad.addEventListener('input',function(){if(img){draw();logAdjust();}});
+
+/* download */
+$('dl').addEventListener('click',function(){
+  if(!img)return;
+  var S=parseInt($('size').value,10);
+  var out=document.createElement('canvas');out.width=S;out.height=S;
+  var o=out.getContext('2d');
+  o.beginPath();
+  if(mode==='circle')o.arc(S/2,S/2,S/2,0,Math.PI*2);
+  else roundRect(o,0,0,S,S,(parseInt(rad.value,10)/100)*S);
+  o.clip();
+  o.drawImage(img,cx-r,cy-r,r*2,r*2,0,0,S,S);
+  var a=document.createElement('a');
+  a.href=out.toDataURL('image/png');
+  a.download=(mode==='circle'?'circle':'rounded')+'-avatar-'+S+'.png';
+  document.body.appendChild(a);a.click();a.remove();
+  window.PFB&&PFB.action('download',{size:S,mode:mode});
+});
+})();
+</script>
+
+<script>
+/* PulseFB v1 — embedded friction & feedback tracker. No backend, no cookies, privacy-friendly.
+   Inline this entire script at the end of <body>, replacing Robin0725/cropcircle with "Robin0725/<repo-name>".
+   Key features:
+   - rage-click detection (3+ clicks in same spot within 800ms = user is stuck there)
+   - dead-click detection (click on non-interactive area that changed nothing)
+   - JS error capture
+   - key-action funnel via window.PFB&&PFB.action('name', {...})
+   - events kept in localStorage ring buffer (last 600)
+   - rage click -> gentle nudge bar -> prefilled GitHub issue WITH auto-diagnostics attached
+   - floating "Feedback" button -> same prefilled issue
+   - owner dashboard: open page with ?debug=1 to see per-element click counts, rage hotspots, funnel
+*/
+(function () {
+  var REPO = 'Robin0725/cropcircle';
+  var KEY = 'pfb_v1';
+  var MAX = 600;
+  var buf = [];
+  try { buf = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { buf = []; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(buf.slice(-MAX))); } catch (e) {} }
+  function log(type, data) {
+    var ev = { t: Date.now(), type: type };
+    if (data) for (var k in data) ev[k] = data[k];
+    buf.push(ev); save();
+  }
+  function sel(el) {
+    if (!el || el === document || el === document.documentElement) return 'page';
+    var s = (el.tagName || '?').toLowerCase();
+    if (el.id) return s + '#' + el.id;
+    if (el.className && typeof el.className === 'string' && el.className.trim())
+      s += '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.');
+    var txt = (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 20);
+    return txt ? s + '"' + txt + '"' : s;
+  }
+
+  log('pageview', { w: innerWidth, h: innerHeight, ref: document.referrer.slice(0, 60) });
+
+  /* clicks + rage + dead */
+  var recent = [];
+  document.addEventListener('click', function (e) {
+    var now = Date.now();
+    var interactive = e.target.closest('button,a,input,select,textarea,label,[role="button"],summary,[contenteditable]');
+    var target = interactive || e.target;
+    log('click', { el: sel(target), x: e.clientX, y: e.clientY });
+
+    recent = recent.filter(function (c) { return now - c.t < 800 && Math.hypot(c.x - e.clientX, c.y - e.clientY) < 30; });
+    recent.push({ t: now, x: e.clientX, y: e.clientY });
+    if (recent.length >= 3) {
+      log('rage', { el: sel(target), x: e.clientX, y: e.clientY, n: recent.length });
+      recent = [];
+      nudge(sel(target));
+    }
+    if (!interactive) {
+      var before = document.body.innerHTML.length;
+      setTimeout(function () {
+        if (Math.abs(document.body.innerHTML.length - before) < 3) log('deadclick', { el: sel(e.target) });
+      }, 600);
+    }
+  }, true);
+
+  window.addEventListener('error', function (e) {
+    log('jserror', { msg: String(e.message || e).slice(0, 140) });
+  });
+
+  /* public API: window.PFB&&PFB.action('compress_done', {kb: 120}) */
+  window.PFB = {
+    action: function (name, data) { var d = data || {}; d.name = name; log('action', d); },
+    log: log
+  };
+
+  /* prefilled GitHub issue = feedback channel (works on any device, no backend) */
+  function openIssue(title) {
+    var lines = buf.slice(-25).map(function (e) { return JSON.stringify(e); }).join('\n');
+    var body = 'What were you trying to do?\n\n(write here)\n\n---\nAuto-diagnostics (recent events):\n```\n' + lines + '\n```';
+    var url = 'https://github.com/' + REPO + '/issues/new?title=' +
+      encodeURIComponent('[feedback] ' + title) + '&body=' + encodeURIComponent(body).slice(0, 6000);
+    window.open(url, '_blank');
+  }
+
+  /* rage nudge bar */
+  var nudged = false;
+  function nudge(el) {
+    if (nudged) return; nudged = true;
+    log('nudge_shown', { el: el });
+    var bar = document.createElement('div');
+    bar.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:#1a2235;color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;z-index:99999;display:flex;gap:10px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:92vw';
+    bar.innerHTML = 'Something not working there? <button style="background:#7c3aed;color:#fff;border:0;padding:6px 12px;border-radius:8px;cursor:pointer;font-size:13px">Tell us</button><button style="background:none;border:0;color:#9aa3b8;cursor:pointer;font-size:13px">Dismiss</button>';
+    var btns = bar.querySelectorAll('button');
+    btns[0].onclick = function () { log('nudge_report', { el: el }); openIssue('Stuck on: ' + el); bar.remove(); };
+    btns[1].onclick = function () { log('nudge_dismiss', { el: el }); bar.remove(); };
+    document.body.appendChild(bar);
+    setTimeout(function () { if (bar.parentNode) bar.remove(); }, 15000);
+  }
+
+  /* floating feedback button */
+  var fb = document.createElement('button');
+  fb.textContent = '💬 Feedback';
+  fb.setAttribute('aria-label', 'Send feedback');
+  fb.style.cssText = 'position:fixed;right:14px;bottom:14px;z-index:99998;background:#fff;border:1px solid #dee4f0;border-radius:99px;padding:8px 14px;font-size:13px;cursor:pointer;box-shadow:0 4px 14px rgba(20,30,60,.12);color:#1a2235';
+  fb.onclick = function () { log('feedback_open', {}); openIssue('User feedback'); };
+  document.body.appendChild(fb);
+
+  /* ?debug=1 owner dashboard */
+  if (/[?&]debug=1/.test(location.search)) {
+    var agg = { pageview: 0, click: {}, rage: {}, deadclick: {}, jserror: {}, action: {} };
+    buf.forEach(function (e) {
+      if (e.type === 'pageview') agg.pageview++;
+      else if (e.type === 'click') agg.click[e.el] = (agg.click[e.el] || 0) + 1;
+      else if (e.type === 'rage') agg.rage[e.el] = (agg.rage[e.el] || 0) + 1;
+      else if (e.type === 'deadclick') agg.deadclick[e.el] = (agg.deadclick[e.el] || 0) + 1;
+      else if (e.type === 'jserror') agg.jserror[e.msg] = (agg.jserror[e.msg] || 0) + 1;
+      else if (e.type === 'action') agg.action[e.name] = (agg.action[e.name] || 0) + 1;
+    });
+    function rows(obj, color) {
+      return Object.keys(obj).sort(function (a, b) { return obj[b] - obj[a]; }).slice(0, 12)
+        .map(function (k) { return '<tr><td style="padding:3px 8px;color:' + (color || '#1a2235') + '">' + k.replace(/</g, '&lt;') + '</td><td style="padding:3px 8px;text-align:right;font-weight:700">' + obj[k] + '</td></tr>'; }).join('') || '<tr><td style="padding:3px 8px;color:#9aa3b8">none</td></tr>';
+    }
+    var panel = document.createElement('div');
+    panel.style.cssText = 'position:fixed;top:10px;right:10px;width:340px;max-height:86vh;overflow:auto;background:#fff;border:1px solid #dee4f0;border-radius:14px;box-shadow:0 12px 40px rgba(20,30,60,.2);z-index:100000;font-size:12px;padding:14px;color:#1a2235;font-family:ui-monospace,Menlo,monospace';
+    panel.innerHTML =
+      '<div style="font-weight:800;font-size:14px;margin-bottom:8px">PulseFB — this device (' + buf.length + ' events, ' + agg.pageview + ' visits)</div>' +
+      '<div style="font-weight:700;color:#dc2626;margin-top:8px">🔥 Rage clicks (problem spots)</div><table>' + rows(agg.rage, '#dc2626') + '</table>' +
+      '<div style="font-weight:700;color:#d97706;margin-top:8px">💀 Dead clicks</div><table>' + rows(agg.deadclick, '#d97706') + '</table>' +
+      '<div style="font-weight:700;margin-top:8px">🖱 Top clicked</div><table>' + rows(agg.click) + '</table>' +
+      '<div style="font-weight:700;margin-top:8px">⚡ Key actions</div><table>' + rows(agg.action, '#16a34a') + '</table>' +
+      '<div style="font-weight:700;color:#dc2626;margin-top:8px">🐞 JS errors</div><table>' + rows(agg.jserror, '#dc2626') + '</table>' +
+      '<div style="margin-top:10px;display:flex;gap:8px">' +
+      '<button id="pfbExp" style="flex:1;padding:6px;border:1px solid #dee4f0;border-radius:8px;background:#f5f7fb;cursor:pointer">Export JSON</button>' +
+      '<button id="pfbClr" style="flex:1;padding:6px;border:1px solid #dee4f0;border-radius:8px;background:#f5f7fb;cursor:pointer">Clear</button></div>';
+    document.body.appendChild(panel);
+    panel.querySelector('#pfbExp').onclick = function () {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(buf, null, 1)], { type: 'application/json' }));
+      a.download = 'pulsefb-events.json'; a.click();
+    };
+    panel.querySelector('#pfbClr').onclick = function () { localStorage.removeItem(KEY); location.reload(); };
+  }
+})();
+</script>
+</body>
+</html>
